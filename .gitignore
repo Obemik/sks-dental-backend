@@ -1,26 +1,19 @@
 # Dependencies
 node_modules/
-.venv/
-venv/
 
-# Build output
-build/
-dist/
+# Старе віртуальне середовище Python (можна прибрати разом із папкою)
+.venv/
+
+# Test output
 coverage/
 
-# Python
-__pycache__/
-*.pyc
-.pytest_cache/
-
-# Secrets (comit .env.example only)
+# Secrets (commit .env.example only)
 .env
 .env.*
 !.env.example
 
 # Logs
 *.log
-npm-debug.log*
 
 # Editors / OS
 .vscode/
