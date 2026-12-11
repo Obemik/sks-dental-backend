@@ -51,7 +51,6 @@ export async function getDoctor(req, res) {
   });
   if (!doctor) throw notFound('Лікаря не знайдено');
 
-  // Середню оцінку рахує база, а не JS: не треба тягнути всі відгуки
   const stats = await prisma.review.aggregate({
     where: { doctorId: doctor.id, status: 'APPROVED' },
     _avg: { rating: true },

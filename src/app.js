@@ -16,7 +16,6 @@ export function createApp({ clientUrl }) {
     res.status(404).json({ error: 'Маршрут не знайдено' });
   });
 
-  // Express впізнає обробник помилок за чотирма параметрами, тому next потрібен.
   app.use((err, req, res, next) => {
     if (res.headersSent) return next(err);
 
@@ -25,7 +24,6 @@ export function createApp({ clientUrl }) {
       console.error(err);
       return res.status(status).json({ error: 'Внутрішня помилка сервера' });
     }
-    // Текст HttpError писали ми, його можна показати; повідомлення бібліотек (англійською, з деталями) ні
     return res.status(status).json({ error: err instanceof HttpError ? err.message : 'Некоректний запит' });
   });
 

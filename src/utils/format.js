@@ -1,11 +1,5 @@
-// Перетворення записів Prisma у формат API (docs/API.md).
-// Окремо від контролерів, щоб формат був один для списку і для деталей.
-
-// Decimal із Prisma у JSON став би рядком "18000.00"; ціни в грн без копійок
-// поміщаються в Number без втрати точності.
 export const toNumber = (decimal) => (decimal == null ? null : Number(decimal));
 
-// Час із колонки TIME Prisma віддає як Date 1970-01-01T09:00:00Z
 const toHHMM = (date) => date.toISOString().slice(11, 16);
 
 export const roundRating = (avg) => (avg == null ? null : Math.round(avg * 10) / 10);

@@ -10,8 +10,6 @@ router.get('/health', (req, res) => {
   res.json({ status: 'ok' });
 });
 
-// Express 5 сам передає помилку з async-обробника в обробник помилок,
-// тому try/catch у контролерах не потрібен.
 router.get('/services', listServices);
 router.get('/services/:slug', getService);
 

@@ -1,5 +1,3 @@
-// Помилка з HTTP-статусом. Обробник помилок в app.js віддає її message клієнту:
-// текст написали ми, а не бібліотека.
 export class HttpError extends Error {
   constructor(status, message) {
     super(message);

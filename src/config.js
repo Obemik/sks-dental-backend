@@ -14,7 +14,6 @@ function readClientUrl() {
   if (!URL.canParse(value) || !/^https?:$/.test(new URL(value).protocol)) {
     throw new Error('CLIENT_URL має бути адресою на зразок http://localhost:3000');
   }
-  // Браузер надсилає Origin без шляху і слеша в кінці, тому лишаємо тільки origin.
   return new URL(value).origin;
 }
 

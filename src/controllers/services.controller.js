@@ -3,7 +3,6 @@ import * as format from '../utils/format.js';
 import { notFound } from '../utils/httpError.js';
 import { isSlug, parseFlag, parsePagination, parseSlug } from '../utils/query.js';
 
-// Для priceFrom у списку потрібні лише ціни активних процедур
 const activeProcedurePrices = {
   where: { procedure: { isActive: true } },
   select: { procedure: { select: { price: true } } },
@@ -20,7 +19,6 @@ export async function listServices(req, res) {
     ...(categorySlug && { category: { slug: categorySlug } }),
   };
 
-  // Два запити в одній транзакції: total і сторінка рахуються з одного стану бази
   const [total, services] = await prisma.$transaction([
     prisma.service.count({ where }),
     prisma.service.findMany({

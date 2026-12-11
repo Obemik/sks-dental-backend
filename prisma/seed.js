@@ -1,18 +1,6 @@
-// Наповнення каталогу: категорії, послуги, процедури, лікарі, відгуки.
-// Запуск: npm run db:seed
-//
-// Seed ідемпотентний: повторний запуск оновлює ті самі записи, а не створює дублікати.
-// Це важливо, бо база Supabase спільна з напарником, тому reset не робимо.
-// Ключ запису: slug (категорії, послуги, лікарі, спеціалізації),
-// назва + категорія (процедури), автор + заголовок (відгуки; не текст, щоб правка тексту
-// оновлювала відгук, а не створювала новий).
-// Тексти послуг і лікарів на Головній узяті з макета Figma 1 в 1.
-
 import { prisma } from '../src/db.js';
 
 const time = (hhmm) => new Date(`1970-01-01T${hhmm}:00Z`);
-
-// ---------- Дані ----------
 
 const categories = [
   { slug: 'therapy', name: 'Терапія', sortOrder: 1 },
@@ -34,7 +22,6 @@ const specializations = [
   { slug: 'hygiene', name: 'Гігієна' },
 ];
 
-// procedures: [назва, ціна, «від»?, хв від, хв до]
 const services = [
   {
     slug: 'implantation',
@@ -214,7 +201,6 @@ const services = [
   },
 ];
 
-// schedule: [день тижня, початок, кінець]; 1 = понеділок
 const doctors = [
   {
     slug: 'oleksandr-kovalenko',
@@ -270,8 +256,6 @@ const doctors = [
   },
 ];
 
-// Новий відгук показується на Головній першим, тому відгук із макета має найпізнішу дату.
-// Текст відгуку Стівена 1 в 1 з макета (зокрема Dentist Clinic).
 const reviews = [
   {
     authorName: 'Стівен Ванел',
@@ -333,7 +317,6 @@ const reviews = [
     createdAt: '2026-09-12T13:20:00Z',
     doctor: 'oleksandr-kovalenko',
   },
-  // Чекає модерації: публічне API його не показує
   {
     authorName: 'Ігор Савчук',
     city: 'м. Вінниця',
@@ -345,8 +328,6 @@ const reviews = [
     doctor: null,
   },
 ];
-
-// ---------- Запис ----------
 
 async function seedCategories() {
   const ids = {};
@@ -385,7 +366,6 @@ async function seedServices(categoryIds) {
     const service = await prisma.service.upsert({ where: { slug }, update: data, create: { slug, ...data } });
     ids[slug] = service.id;
 
-    // Етапи і зв'язки належать лише цій послузі, тому простіше переписати їх цілком
     await prisma.serviceStage.deleteMany({ where: { serviceId: service.id } });
     await prisma.serviceStage.createMany({
       data: stages.map(([title, description], i) => ({ serviceId: service.id, position: i + 1, title, description })),
