@@ -1,6 +1,7 @@
 import cors from 'cors';
 import express from 'express';
 import { router } from './routes/index.js';
+import { HttpError } from './utils/httpError.js';
 
 export function createApp({ clientUrl }) {
   const app = express();
@@ -24,7 +25,8 @@ export function createApp({ clientUrl }) {
       console.error(err);
       return res.status(status).json({ error: 'Внутрішня помилка сервера' });
     }
-    return res.status(status).json({ error: 'Некоректний запит' });
+    // Текст HttpError писали ми, його можна показати; повідомлення бібліотек (англійською, з деталями) ні
+    return res.status(status).json({ error: err instanceof HttpError ? err.message : 'Некоректний запит' });
   });
 
   return app;

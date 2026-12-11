@@ -12,7 +12,8 @@
     "start": "node --env-file-if-exists=.env src/server.js",
     "db:generate": "prisma generate",
     "db:deploy": "prisma migrate deploy",
-    "db:status": "prisma migrate status"
+    "db:status": "prisma migrate status",
+    "db:seed": "node --env-file-if-exists=.env prisma/seed.js"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",
