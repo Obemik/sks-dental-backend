@@ -5,7 +5,7 @@ const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 function parseIntParam(value, name, { min, max, fallback }) {
   if (value === undefined) return fallback;
-  if (!/^\d+$/.test(value)) throw badRequest(`Параметр ${name} має бути цілим числом`);
+  if (typeof value !== 'string' || !/^\d+$/.test(value)) throw badRequest(`Параметр ${name} має бути цілим числом`);
   const number = Number(value);
   if (number < min || number > max) {
     throw badRequest(`Параметр ${name} має бути від ${min} до ${max}`);
