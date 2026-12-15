@@ -44,3 +44,11 @@ test('unknown routes and malformed JSON retain JSON error responses', async () =
   assert.equal(invalid.status, 400);
   assert.equal(typeof (await invalid.json()).error, 'string');
 });
+
+test('reviews reject unknown or repeated placement before querying the database', async () => {
+  for (const query of ['placement=footer', 'placement=HOME', 'placement=home&placement=services']) {
+    const response = await fetch(`${baseUrl}/api/reviews?${query}`);
+    assert.equal(response.status, 400);
+    assert.equal(typeof (await response.json()).error, 'string');
+  }
+});

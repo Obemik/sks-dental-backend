@@ -14,6 +14,9 @@ export function serviceListItem(service) {
     title: service.title,
     shortDescription: service.shortDescription,
     imageUrl: service.imageUrl,
+    navTitle: service.navTitle ?? service.title,
+    menuTitle: service.menuTitle ?? service.title,
+    footerTitle: service.footerTitle ?? service.title,
     isPopular: service.isPopular,
     category: category(service.category),
     priceFrom: prices.length ? Math.min(...prices) : null,
@@ -40,10 +43,14 @@ export const doctorShort = ({ id, slug, fullName, position, photoUrl }) => ({
   photoUrl,
 });
 
+export const serviceDoctor = (doctor) => ({
+  ...doctorShort(doctor),
+  experienceYears: new Date().getFullYear() - doctor.practiceStartYear,
+});
+
 export function doctorListItem(doctor) {
   return {
-    ...doctorShort(doctor),
-    experienceYears: new Date().getFullYear() - doctor.practiceStartYear,
+    ...serviceDoctor(doctor),
     specializations: doctor.specializations.map((link) => category(link.specialization)),
   };
 }
