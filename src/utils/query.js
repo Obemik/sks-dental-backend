@@ -35,3 +35,9 @@ export function parseSlug(value, name) {
   if (!isSlug(value)) throw badRequest(`Некоректний параметр ${name}`);
   return value;
 }
+
+export function parseOption(value, name, options) {
+  if (value === undefined) return undefined;
+  if (!options.includes(value)) throw badRequest(`Параметр ${name} має бути одним із: ${options.join(', ')}`);
+  return value;
+}
