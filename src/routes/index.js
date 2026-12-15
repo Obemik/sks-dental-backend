@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { getClinic } from '../controllers/clinic.controller.js';
 import { getDoctor, listDoctors } from '../controllers/doctors.controller.js';
 import { listReviews } from '../controllers/reviews.controller.js';
 import { getService, listServices } from '../controllers/services.controller.js';
@@ -19,3 +20,5 @@ router.get('/doctors/:slug', getDoctor);
 router.get('/reviews', listReviews);
 
 router.get('/stats', getStats);
+
+router.get('/clinic', getClinic);

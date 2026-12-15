@@ -1,14 +1,16 @@
 import { prisma } from '../db.js';
 import * as format from '../utils/format.js';
-import { parsePagination, parseSlug } from '../utils/query.js';
+import { parseOption, parsePagination, parseSlug } from '../utils/query.js';
 
 export async function listReviews(req, res) {
   const { take, skip } = parsePagination(req.query);
   const doctorSlug = parseSlug(req.query.doctor, 'doctor');
+  const placement = parseOption(req.query.placement, 'placement', ['home', 'services']);
 
   const where = {
     status: 'APPROVED',
     ...(doctorSlug && { doctor: { slug: doctorSlug } }),
+    ...(placement && { placement: placement.toUpperCase() }),
   };
 
   const [total, reviews] = await prisma.$transaction([

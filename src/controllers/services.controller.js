@@ -51,7 +51,7 @@ export async function getService(req, res) {
       doctors: {
         where: { doctor: { isActive: true } },
         include: { doctor: true },
-        orderBy: { doctor: { sortOrder: 'asc' } },
+        orderBy: [{ sortOrder: 'asc' }, { doctor: { sortOrder: 'asc' } }],
       },
     },
   });
@@ -62,15 +62,21 @@ export async function getService(req, res) {
     slug: service.slug,
     title: service.title,
     shortDescription: service.shortDescription,
+    breadcrumbTitle: service.breadcrumbTitle ?? service.title,
+    pageTitle: service.pageTitle ?? service.title,
+    introTitle: service.introTitle ?? service.title,
     description: service.description,
+    stagesTitle: service.stagesTitle ?? 'Етапи лікування',
+    pricesTitle: service.pricesTitle ?? 'Вартість послуг',
+    priceNote: service.priceNote,
     indications: service.indications,
     contraindications: service.contraindications,
     included: service.included,
     imageUrl: service.imageUrl,
     category: format.category(service.category),
-    stages: service.stages.map(({ position, title, description }) => ({ position, title, description })),
+    stages: service.stages.map(({ position, badge, title, description }) => ({ position, badge, title, description })),
     images: service.images.map(({ position, imageUrl, caption }) => ({ position, imageUrl, caption })),
     procedures: service.procedures.map((link) => format.procedure(link.procedure)),
-    doctors: service.doctors.map((link) => format.doctorShort(link.doctor)),
+    doctors: service.doctors.map((link) => format.serviceDoctor(link.doctor)),
   });
 }
